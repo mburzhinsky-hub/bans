@@ -1,313 +1,415 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="ru">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Радар ограничений РФ</title>
-  <meta name="theme-color" content="#0b1020" />
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover" />
+  <title>Radar RF — ограничения и инициативы</title>
+
+  <meta name="theme-color" content="#0a0b10" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Radar RF" />
+
   <style>
     :root{
-      --bg:#070b14;
-      --bg2:#0b1020;
-      --panel:rgba(255,255,255,.06);
-      --panel-2:rgba(255,255,255,.04);
-      --line:rgba(255,255,255,.09);
-      --text:#eef3ff;
-      --muted:#9fb0d3;
-      --soft:#7f8ca8;
-      --accent:#7c9cff;
-      --accent-2:#5eead4;
-      --danger:#ff6b81;
-      --warning:#f6c453;
-      --ok:#59d38c;
-      --violet:#b48cff;
-      --shadow:0 12px 40px rgba(0,0,0,.35);
+      --bg:#06070b;
+      --bg2:#0d1018;
+      --card:#121522;
+      --card-2:#171b2a;
+      --line:rgba(255,255,255,.08);
+      --line-2:rgba(255,255,255,.05);
+      --text:#f5f7ff;
+      --muted:#99a3bf;
+      --soft:#707a96;
+      --blue:#6f8cff;
+      --blue-2:#8ea4ff;
+      --violet:#b58cff;
+      --red:#ff6a7d;
+      --green:#57d38e;
+      --amber:#ffbf52;
       --radius:24px;
-      --radius-sm:16px;
-      --max:1400px;
+      --radius-sm:18px;
+      --shadow:0 18px 40px rgba(0,0,0,.35);
+
+      --safe-top:max(14px, env(safe-area-inset-top));
+      --safe-bottom:max(14px, env(safe-area-inset-bottom));
+      --safe-left:max(12px, env(safe-area-inset-left));
+      --safe-right:max(12px, env(safe-area-inset-right));
     }
 
-    * { box-sizing:border-box; }
-    html,body { margin:0; padding:0; background:
-      radial-gradient(1200px 700px at 15% -10%, rgba(124,156,255,.18), transparent 50%),
-      radial-gradient(900px 500px at 100% 0%, rgba(94,234,212,.12), transparent 40%),
-      linear-gradient(180deg,var(--bg),var(--bg2));
+    *{ box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
+    html,body{ margin:0; padding:0; background:
+      radial-gradient(900px 500px at 10% -10%, rgba(111,140,255,.14), transparent 55%),
+      radial-gradient(700px 400px at 90% 0%, rgba(181,140,255,.10), transparent 50%),
+      linear-gradient(180deg, var(--bg), var(--bg2));
       color:var(--text);
-      font: 500 15px/1.5 Inter, ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+      font:500 15px/1.45 Inter, ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
       min-height:100%;
+      overflow-x:hidden;
     }
 
-    a { color:inherit; text-decoration:none; }
-    button,input,select { font:inherit; }
+    a{ color:inherit; text-decoration:none; }
+    button,input,select{ font:inherit; }
+    input,select,button{ outline:none; }
 
-    .wrap{
-      width:min(calc(100% - 32px), var(--max));
-      margin:24px auto 42px;
+    .app{
+      max-width:430px;
+      margin:0 auto;
+      min-height:100vh;
+      padding:
+        calc(var(--safe-top) + 8px)
+        calc(var(--safe-right) + 14px)
+        calc(98px + var(--safe-bottom))
+        calc(var(--safe-left) + 14px);
+      position:relative;
+    }
+
+    .topbar{
+      position:sticky;
+      top:0;
+      z-index:15;
+      padding-bottom:10px;
+      backdrop-filter:blur(14px);
+      background:linear-gradient(180deg, rgba(6,7,11,.92), rgba(6,7,11,.72), rgba(6,7,11,0));
+    }
+
+    .brand{
+      display:flex;
+      align-items:flex-start;
+      justify-content:space-between;
+      gap:12px;
+      margin-bottom:12px;
+    }
+
+    .brand-left{
+      display:flex;
+      gap:12px;
+      align-items:flex-start;
+    }
+
+    .logo{
+      width:44px;
+      height:44px;
+      border-radius:16px;
+      background:linear-gradient(135deg, rgba(111,140,255,.25), rgba(181,140,255,.18));
+      border:1px solid rgba(255,255,255,.10);
+      display:grid;
+      place-items:center;
+      box-shadow:inset 0 1px 0 rgba(255,255,255,.08);
+      font-size:20px;
+      flex:0 0 auto;
+    }
+
+    h1{
+      margin:0;
+      font-size:24px;
+      line-height:1.05;
+      letter-spacing:-.04em;
+      font-weight:800;
+    }
+
+    .sub{
+      margin-top:5px;
+      color:var(--muted);
+      font-size:13px;
+      line-height:1.35;
+    }
+
+    .mini-btn{
+      height:42px;
+      min-width:42px;
+      border-radius:14px;
+      border:1px solid var(--line);
+      background:rgba(255,255,255,.05);
+      color:var(--text);
+      display:grid;
+      place-items:center;
+      cursor:pointer;
+      box-shadow:var(--shadow);
     }
 
     .hero{
-      position:relative;
-      overflow:hidden;
-      background:linear-gradient(180deg, rgba(255,255,255,.09), rgba(255,255,255,.04));
+      padding:16px;
+      border-radius:28px;
+      background:linear-gradient(180deg, rgba(255,255,255,.07), rgba(255,255,255,.03));
       border:1px solid var(--line);
-      border-radius:32px;
       box-shadow:var(--shadow);
-      padding:26px;
-      backdrop-filter: blur(14px);
+      overflow:hidden;
+      position:relative;
     }
 
     .hero::after{
       content:"";
       position:absolute;
-      inset:auto -10% -25% auto;
-      width:340px;
-      height:340px;
+      width:240px;
+      height:240px;
+      right:-90px;
+      top:-110px;
       border-radius:50%;
-      background:radial-gradient(circle, rgba(124,156,255,.22), transparent 60%);
+      background:radial-gradient(circle, rgba(111,140,255,.18), transparent 62%);
       pointer-events:none;
     }
 
-    .hero-top{
-      display:flex;
-      align-items:flex-start;
-      justify-content:space-between;
-      gap:20px;
-      flex-wrap:wrap;
+    .date-chip{
+      display:inline-flex;
+      align-items:center;
+      gap:8px;
+      padding:7px 11px;
+      border-radius:999px;
+      border:1px solid rgba(255,255,255,.10);
+      background:rgba(255,255,255,.05);
+      color:#dce4ff;
+      font-size:12px;
+      margin-bottom:12px;
     }
 
-    .brand{
-      display:flex;
-      gap:16px;
-      align-items:flex-start;
-    }
-
-    .logo{
-      width:58px;
-      height:58px;
-      border-radius:18px;
-      display:grid;
-      place-items:center;
-      background:linear-gradient(135deg, rgba(124,156,255,.25), rgba(94,234,212,.18));
-      border:1px solid rgba(255,255,255,.12);
-      box-shadow: inset 0 1px 0 rgba(255,255,255,.08);
+    .hero-title{
       font-size:28px;
+      line-height:1.02;
+      letter-spacing:-.05em;
+      font-weight:900;
+      margin:0 0 8px;
+      max-width:270px;
     }
 
-    h1{
-      margin:0;
-      font-size: clamp(28px, 4vw, 46px);
-      line-height:1.04;
-      letter-spacing:-.03em;
-    }
-
-    .sub{
-      margin:8px 0 0;
+    .hero-copy{
       color:var(--muted);
-      max-width:860px;
-      font-size:15px;
+      font-size:14px;
+      margin:0 0 14px;
+      max-width:330px;
     }
 
     .hero-actions{
       display:flex;
       gap:10px;
-      flex-wrap:wrap;
     }
 
     .btn{
       border:1px solid var(--line);
-      background:rgba(255,255,255,.06);
+      background:rgba(255,255,255,.05);
       color:var(--text);
       border-radius:999px;
-      padding:11px 16px;
+      padding:11px 14px;
       cursor:pointer;
-      transition:.2s ease;
+      white-space:nowrap;
     }
 
-    .btn:hover{ transform:translateY(-1px); background:rgba(255,255,255,.1); }
     .btn.primary{
-      background:linear-gradient(135deg, rgba(124,156,255,.3), rgba(94,234,212,.22));
-      border-color:rgba(124,156,255,.35);
+      background:linear-gradient(135deg, rgba(111,140,255,.28), rgba(181,140,255,.18));
+      border-color:rgba(111,140,255,.30);
     }
 
     .stats{
+      margin-top:14px;
       display:grid;
-      grid-template-columns: repeat(4, minmax(0,1fr));
-      gap:14px;
-      margin-top:22px;
+      grid-template-columns:repeat(2, minmax(0,1fr));
+      gap:10px;
     }
 
     .stat{
-      border:1px solid var(--line);
-      background:var(--panel-2);
-      border-radius:22px;
-      padding:18px;
-      min-height:110px;
+      padding:14px;
+      border-radius:20px;
+      background:rgba(255,255,255,.04);
+      border:1px solid var(--line-2);
+      min-height:96px;
     }
 
     .stat-label{
       color:var(--muted);
-      font-size:13px;
+      font-size:12px;
       margin-bottom:8px;
     }
 
     .stat-value{
-      font-size:34px;
+      font-size:28px;
       line-height:1;
-      letter-spacing:-.04em;
-      font-weight:800;
-      margin-bottom:8px;
+      letter-spacing:-.05em;
+      font-weight:900;
+      margin-bottom:6px;
     }
 
     .stat-note{
       color:var(--soft);
-      font-size:13px;
-    }
-
-    .grid{
-      margin-top:18px;
-      display:grid;
-      grid-template-columns: 1.15fr .85fr;
-      gap:18px;
-    }
-
-    .panel{
-      border:1px solid var(--line);
-      background:var(--panel);
-      border-radius:var(--radius);
-      backdrop-filter: blur(12px);
-      box-shadow:var(--shadow);
-    }
-
-    .panel-head{
-      display:flex;
-      justify-content:space-between;
-      align-items:center;
-      gap:12px;
-      padding:18px 18px 12px;
-      border-bottom:1px solid rgba(255,255,255,.06);
-    }
-
-    .panel-title{
-      font-size:18px;
-      font-weight:800;
-      letter-spacing:-.02em;
-    }
-
-    .panel-sub{
-      color:var(--muted);
-      font-size:13px;
-      margin-top:4px;
-    }
-
-    .toolbar{
-      display:flex;
-      gap:10px;
-      flex-wrap:wrap;
-      align-items:center;
-      margin-top:14px;
-    }
-
-    .search{
-      flex:1;
-      min-width:240px;
-      background:rgba(255,255,255,.05);
-      border:1px solid var(--line);
-      color:var(--text);
-      border-radius:999px;
-      padding:12px 16px;
-      outline:none;
-    }
-
-    .select{
-      background:rgba(255,255,255,.05);
-      border:1px solid var(--line);
-      color:var(--text);
-      border-radius:999px;
-      padding:12px 14px;
-      outline:none;
-    }
-
-    .today-list{
-      padding:16px 18px 18px;
-      display:grid;
-      gap:12px;
-    }
-
-    .event{
-      border:1px solid rgba(255,255,255,.08);
-      background:rgba(255,255,255,.03);
-      border-radius:20px;
-      padding:14px;
-      display:grid;
-      gap:10px;
-    }
-
-    .event-top{
-      display:flex;
-      align-items:flex-start;
-      justify-content:space-between;
-      gap:12px;
-    }
-
-    .event-title{
-      font-weight:800;
-      letter-spacing:-.02em;
-      font-size:16px;
+      font-size:12px;
       line-height:1.3;
     }
 
-    .event-meta{
-      color:var(--muted);
-      font-size:13px;
-      margin-top:4px;
+    .toolbar{
+      margin-top:16px;
+      display:grid;
+      gap:10px;
     }
 
-    .event-desc{
-      color:#d7e2ff;
+    .search{
+      width:100%;
+      height:48px;
+      border-radius:16px;
+      border:1px solid var(--line);
+      background:rgba(255,255,255,.05);
+      color:var(--text);
+      padding:0 16px;
+    }
+
+    .row{
+      display:grid;
+      gap:10px;
+      grid-template-columns:1fr 1fr;
+    }
+
+    .select{
+      width:100%;
+      height:46px;
+      border-radius:16px;
+      border:1px solid var(--line);
+      background:rgba(255,255,255,.05);
+      color:var(--text);
+      padding:0 14px;
+    }
+
+    .seg{
+      margin-top:14px;
+      display:flex;
+      gap:8px;
+      overflow:auto;
+      padding-bottom:2px;
+      scrollbar-width:none;
+    }
+    .seg::-webkit-scrollbar{ display:none; }
+
+    .seg-btn{
+      flex:0 0 auto;
+      height:38px;
+      padding:0 12px;
+      border-radius:999px;
+      border:1px solid var(--line);
+      background:rgba(255,255,255,.05);
+      color:#e9eeff;
+      cursor:pointer;
+      font-size:13px;
+    }
+    .seg-btn.active{
+      background:linear-gradient(135deg, rgba(111,140,255,.24), rgba(111,140,255,.10));
+      border-color:rgba(111,140,255,.28);
+      color:#fff;
+    }
+
+    .section{
+      margin-top:18px;
+    }
+
+    .section-head{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:12px;
+      margin-bottom:10px;
+    }
+
+    .section-title{
+      font-size:18px;
+      line-height:1.1;
+      letter-spacing:-.03em;
+      font-weight:800;
+    }
+
+    .section-sub{
+      color:var(--muted);
+      font-size:12px;
+    }
+
+    .panel{
+      background:rgba(255,255,255,.04);
+      border:1px solid var(--line);
+      border-radius:24px;
+      box-shadow:var(--shadow);
+      overflow:hidden;
+    }
+
+    .cards{
+      display:grid;
+      gap:10px;
+    }
+
+    .card{
+      padding:14px;
+      border-radius:20px;
+      background:linear-gradient(180deg, rgba(255,255,255,.045), rgba(255,255,255,.03));
+      border:1px solid var(--line);
+    }
+
+    .card-title{
+      font-size:16px;
+      line-height:1.28;
+      letter-spacing:-.02em;
+      font-weight:800;
+      margin:0 0 6px;
+    }
+
+    .meta{
+      color:var(--muted);
+      font-size:12px;
+      margin-bottom:10px;
+    }
+
+    .desc{
+      color:#d8e0fb;
       font-size:14px;
+      line-height:1.42;
     }
 
     .chips{
       display:flex;
       flex-wrap:wrap;
       gap:8px;
+      margin-top:10px;
     }
 
     .chip{
+      font-size:11px;
+      line-height:1;
+      padding:7px 10px;
       border-radius:999px;
-      padding:6px 10px;
-      font-size:12px;
       border:1px solid rgba(255,255,255,.08);
       background:rgba(255,255,255,.05);
-      color:#dfe8ff;
+      color:#edf2ff;
     }
 
-    .chip.status-proposed{ background:rgba(180,140,255,.12); color:#d8c8ff; border-color:rgba(180,140,255,.25); }
-    .chip.status-passed{ background:rgba(124,156,255,.12); color:#cddbff; border-color:rgba(124,156,255,.25); }
-    .chip.status-active{ background:rgba(89,211,140,.12); color:#bbf0cb; border-color:rgba(89,211,140,.25); }
-    .chip.status-restricted{ background:rgba(255,107,129,.12); color:#ffc8d0; border-color:rgba(255,107,129,.25); }
+    .status-proposed{ background:rgba(181,140,255,.12); border-color:rgba(181,140,255,.28); color:#e5d5ff; }
+    .status-passed{ background:rgba(111,140,255,.12); border-color:rgba(111,140,255,.28); color:#dbe4ff; }
+    .status-active{ background:rgba(87,211,142,.12); border-color:rgba(87,211,142,.28); color:#d1ffe2; }
+    .status-restricted{ background:rgba(255,106,125,.12); border-color:rgba(255,106,125,.28); color:#ffd3d9; }
 
-    .mini{
-      color:var(--soft);
+    .card-actions{
+      display:flex;
+      gap:8px;
+      margin-top:12px;
+    }
+
+    .tiny{
+      height:34px;
+      padding:0 12px;
+      border-radius:999px;
+      border:1px solid var(--line);
+      background:rgba(255,255,255,.05);
+      color:var(--text);
+      display:inline-flex;
+      align-items:center;
+      justify-content:center;
       font-size:12px;
     }
 
-    .calendar-wrap{
-      padding:14px 18px 18px;
-    }
-
-    .calendar-controls{
+    .calendar-head{
       display:flex;
       align-items:center;
       justify-content:space-between;
-      gap:12px;
-      margin-bottom:14px;
+      gap:10px;
+      padding:14px 14px 8px;
     }
 
-    .calendar-month{
+    .month-title{
       font-size:18px;
       font-weight:800;
-      letter-spacing:-.02em;
+      letter-spacing:-.03em;
     }
 
     .nav{
@@ -315,107 +417,98 @@
       gap:8px;
     }
 
-    .icon-btn{
-      width:40px;
-      height:40px;
+    .nav button{
+      width:38px;
+      height:38px;
       border-radius:12px;
-      display:grid;
-      place-items:center;
       border:1px solid var(--line);
       background:rgba(255,255,255,.05);
-      cursor:pointer;
       color:var(--text);
+      cursor:pointer;
     }
 
-    .dow, .days{
+    .dow,.days{
       display:grid;
-      grid-template-columns: repeat(7, 1fr);
-      gap:8px;
+      grid-template-columns:repeat(7,1fr);
+      gap:7px;
+      padding:0 14px 14px;
+    }
+
+    .dow{
+      padding-top:0;
+      padding-bottom:8px;
     }
 
     .dow div{
-      color:var(--muted);
-      font-size:12px;
       text-align:center;
-      padding:4px 0 8px;
-      text-transform:uppercase;
+      color:var(--muted);
+      font-size:11px;
       letter-spacing:.08em;
+      text-transform:uppercase;
     }
 
     .day{
-      min-height:110px;
-      border-radius:18px;
-      border:1px solid rgba(255,255,255,.07);
+      min-height:72px;
+      border-radius:16px;
+      border:1px solid rgba(255,255,255,.06);
       background:rgba(255,255,255,.03);
-      padding:10px;
+      padding:8px;
+      cursor:pointer;
       position:relative;
       overflow:hidden;
-      cursor:pointer;
-      transition:.18s ease;
     }
 
-    .day:hover{ transform:translateY(-2px); background:rgba(255,255,255,.05); }
     .day.muted{ opacity:.35; }
     .day.today{
-      outline:1px solid rgba(124,156,255,.45);
-      box-shadow: inset 0 0 0 1px rgba(124,156,255,.25);
-      background:linear-gradient(180deg, rgba(124,156,255,.12), rgba(255,255,255,.04));
+      background:linear-gradient(180deg, rgba(111,140,255,.16), rgba(255,255,255,.04));
+      border-color:rgba(111,140,255,.26);
+      box-shadow:inset 0 0 0 1px rgba(111,140,255,.20);
     }
 
     .day-num{
+      font-size:12px;
+      font-weight:800;
       display:flex;
       align-items:center;
       justify-content:space-between;
-      gap:8px;
-      font-weight:700;
-      font-size:13px;
+      gap:4px;
     }
 
-    .day-count{
-      min-width:22px;
-      height:22px;
+    .badge{
+      min-width:18px;
+      height:18px;
+      padding:0 5px;
       border-radius:999px;
-      display:grid;
-      place-items:center;
-      font-size:11px;
-      background:rgba(255,255,255,.08);
-      color:var(--text);
+      background:rgba(255,255,255,.09);
+      display:inline-flex;
+      align-items:center;
+      justify-content:center;
+      font-size:10px;
     }
 
-    .day-list{
-      margin-top:10px;
-      display:grid;
-      gap:6px;
+    .dots{
+      margin-top:7px;
+      display:flex;
+      gap:4px;
+      flex-wrap:wrap;
     }
 
-    .day-pill{
-      font-size:11px;
-      line-height:1.25;
-      padding:6px 8px;
-      border-radius:10px;
-      background:rgba(255,255,255,.06);
-      color:#dbe5ff;
-      white-space:nowrap;
-      overflow:hidden;
-      text-overflow:ellipsis;
-    }
-
-    .side{
-      display:grid;
-      gap:18px;
+    .dot{
+      width:8px;
+      height:8px;
+      border-radius:50%;
+      display:block;
     }
 
     .timeline{
-      padding:14px 18px 18px;
+      padding:14px;
       display:grid;
-      gap:12px;
-      max-height:760px;
-      overflow:auto;
+      gap:10px;
     }
 
     .timeline-item{
-      border-left:2px solid rgba(255,255,255,.1);
-      padding-left:14px;
+      padding:12px 0 0 14px;
+      border-left:2px solid rgba(255,255,255,.08);
       position:relative;
     }
 
@@ -423,12 +516,12 @@
       content:"";
       position:absolute;
       left:-6px;
-      top:6px;
+      top:16px;
       width:10px;
       height:10px;
       border-radius:50%;
-      background:var(--accent);
-      box-shadow:0 0 0 6px rgba(124,156,255,.08);
+      background:var(--blue);
+      box-shadow:0 0 0 5px rgba(111,140,255,.09);
     }
 
     .timeline-date{
@@ -439,296 +532,340 @@
 
     .timeline-title{
       font-weight:800;
-      font-size:15px;
+      font-size:14px;
       line-height:1.35;
+      margin-bottom:6px;
     }
 
     .timeline-desc{
-      margin-top:6px;
-      color:#d6e0fa;
+      color:#d9e1fb;
       font-size:13px;
+      line-height:1.4;
     }
 
-    .legend{
-      padding:14px 18px 18px;
-      display:grid;
-      gap:10px;
-    }
-
-    .legend-row{
-      display:flex;
-      align-items:center;
-      justify-content:space-between;
-      gap:12px;
-      color:#dce6ff;
-      font-size:14px;
-    }
-
-    .dot{
-      width:10px;
-      height:10px;
-      border-radius:50%;
-      display:inline-block;
-      margin-right:10px;
-    }
-
-    .footer-note{
-      margin-top:14px;
-      color:var(--soft);
-      font-size:12px;
-      line-height:1.5;
-    }
-
-    .empty{
-      padding:22px 18px 24px;
-      color:var(--muted);
-    }
-
-    .modal{
+    .sheet{
       position:fixed;
       inset:0;
-      background:rgba(3,6,14,.64);
-      backdrop-filter: blur(6px);
+      background:rgba(3,4,8,.55);
+      backdrop-filter:blur(6px);
       display:none;
-      align-items:center;
-      justify-content:center;
-      padding:18px;
       z-index:50;
+      padding:0;
     }
 
-    .modal.open{ display:flex; }
+    .sheet.open{ display:block; }
 
-    .modal-card{
-      width:min(860px, 100%);
-      max-height:90vh;
-      overflow:auto;
-      background:linear-gradient(180deg, rgba(15,22,42,.96), rgba(10,15,28,.98));
+    .sheet-card{
+      position:absolute;
+      left:0; right:0; bottom:0;
+      max-width:430px;
+      margin:0 auto;
+      background:linear-gradient(180deg, #111523, #0c1019);
       border:1px solid var(--line);
-      border-radius:28px;
-      box-shadow:var(--shadow);
+      border-bottom:none;
+      border-radius:28px 28px 0 0;
+      min-height:62vh;
+      max-height:88vh;
+      overflow:auto;
+      padding:12px 14px calc(20px + var(--safe-bottom));
+      box-shadow:0 -20px 50px rgba(0,0,0,.45);
     }
 
-    .modal-head{
-      padding:18px;
-      border-bottom:1px solid rgba(255,255,255,.07);
+    .sheet-handle{
+      width:42px;
+      height:5px;
+      border-radius:999px;
+      background:rgba(255,255,255,.16);
+      margin:4px auto 14px;
+    }
+
+    .sheet-head{
       display:flex;
-      align-items:center;
       justify-content:space-between;
-      gap:12px;
-      position:sticky;
-      top:0;
-      background:rgba(10,15,28,.92);
-      backdrop-filter: blur(10px);
-    }
-
-    .modal-body{
-      padding:18px;
-      display:grid;
-      gap:12px;
-    }
-
-    .row{
-      display:flex;
       gap:10px;
-      flex-wrap:wrap;
-      align-items:center;
+      align-items:flex-start;
+      margin-bottom:12px;
     }
 
-    .muted{
+    .sheet-title{
+      font-size:20px;
+      line-height:1.05;
+      font-weight:900;
+      letter-spacing:-.04em;
+      margin:0;
+    }
+
+    .sheet-sub{
+      margin-top:5px;
       color:var(--muted);
+      font-size:12px;
     }
 
-    .danger{ color:var(--danger); }
-    .ok{ color:var(--ok); }
-    .warning{ color:var(--warning); }
-    .violet{ color:var(--violet); }
-
-    @media (max-width: 1100px){
-      .grid{ grid-template-columns:1fr; }
-      .stats{ grid-template-columns:repeat(2, minmax(0,1fr)); }
+    .tabbar{
+      position:fixed;
+      left:50%;
+      bottom:calc(10px + var(--safe-bottom));
+      transform:translateX(-50%);
+      width:min(398px, calc(100% - 24px));
+      padding:8px;
+      display:grid;
+      grid-template-columns:repeat(4,1fr);
+      gap:8px;
+      border-radius:24px;
+      border:1px solid rgba(255,255,255,.09);
+      background:rgba(15,18,28,.82);
+      backdrop-filter:blur(16px);
+      box-shadow:0 20px 40px rgba(0,0,0,.35);
+      z-index:30;
     }
 
-    @media (max-width: 760px){
-      .wrap{ width:min(calc(100% - 20px), var(--max)); margin:14px auto 28px; }
-      .hero{ padding:18px; border-radius:26px; }
-      .stats{ grid-template-columns:1fr; }
-      .day{ min-height:96px; }
-      .day-pill{ display:none; }
-      .calendar-wrap{ padding:12px 14px 16px; }
-      .panel-head{ padding:16px 14px 10px; }
-      .today-list, .timeline, .legend{ padding:12px 14px 16px; }
+    .tab{
+      min-height:52px;
+      border-radius:18px;
+      border:1px solid transparent;
+      background:transparent;
+      color:#d7dff6;
+      display:grid;
+      place-items:center;
+      gap:3px;
+      cursor:pointer;
+      padding:6px 4px;
+      text-align:center;
+      font-size:11px;
+    }
+
+    .tab .ico{ font-size:18px; line-height:1; }
+    .tab.active{
+      background:rgba(255,255,255,.06);
+      border-color:rgba(255,255,255,.08);
+      color:#fff;
+    }
+
+    .screen{ display:none; }
+    .screen.active{ display:block; }
+
+    .empty{
+      color:var(--muted);
+      padding:10px 2px 4px;
+      font-size:14px;
     }
   </style>
 </head>
 <body>
-  <div class="wrap">
-    <section class="hero">
-      <div class="hero-top">
-        <div class="brand">
+  <div class="app">
+    <div class="topbar">
+      <div class="brand">
+        <div class="brand-left">
           <div class="logo">⚖️</div>
           <div>
-            <h1>Радар ограничений РФ</h1>
-            <div class="sub">
-              Лента ограничений, инициатив и запретов: что предложили, что приняли, что уже вступило в силу.
-              База учитывает не только прямые запреты, но и проекты, поправки, блокировки, ограничения и официально внесённые инициативы.
-            </div>
+            <h1>Radar RF</h1>
+            <div class="sub">Ограничения, инициативы, запреты, блокировки и вступившие в силу меры</div>
           </div>
         </div>
-
-        <div class="hero-actions">
-          <button class="btn primary" id="syncBtn">Обновить ленту</button>
-          <button class="btn" id="exportBtn">Экспорт JSON</button>
-          <label class="btn" for="importInput" style="cursor:pointer;">Импорт JSON</label>
-          <input id="importInput" type="file" accept=".json" hidden />
-        </div>
+        <button class="mini-btn" id="syncBtn" title="Обновить">↻</button>
       </div>
+    </div>
 
-      <div class="toolbar">
-        <input id="searchInput" class="search" type="search" placeholder="Поиск: VPN, вейпы, реклама, блокировка, кино, обучение..." />
-        <select id="statusFilter" class="select">
-          <option value="all">Все статусы</option>
-          <option value="proposed">Предложили</option>
-          <option value="passed">Приняли / подписали</option>
-          <option value="active">Вступило в силу</option>
-          <option value="restricted">Ограничили / блокируют</option>
-        </select>
-        <select id="periodFilter" class="select">
-          <option value="365">Последние 12 месяцев</option>
-          <option value="180">Последние 6 месяцев</option>
-          <option value="90">Последние 90 дней</option>
-          <option value="30">Последние 30 дней</option>
-          <option value="all">За всё время</option>
-        </select>
+    <section class="hero">
+      <div class="date-chip">Сегодня · <span id="todayLabel">17 марта 2026</span></div>
+      <h2 class="hero-title">Что предложили, приняли и ограничили</h2>
+      <p class="hero-copy">
+        База учитывает не только прямые запреты, но и проекты, поправки, внесённые инициативы,
+        блокировки и вступление норм в силу.
+      </p>
+      <div class="hero-actions">
+        <button class="btn primary" id="openTodayBtn">События на сегодня</button>
+        <button class="btn" id="exportBtn">Экспорт</button>
       </div>
 
       <div class="stats">
         <div class="stat">
-          <div class="stat-label">Всего событий в базе</div>
+          <div class="stat-label">Всего в базе</div>
           <div class="stat-value" id="totalCount">0</div>
           <div class="stat-note">после фильтров</div>
         </div>
         <div class="stat">
-          <div class="stat-label">Сегодня на дате</div>
-          <div class="stat-value" id="todayCount">0</div>
-          <div class="stat-note">17 марта 2026</div>
+          <div class="stat-label">На выбранную дату</div>
+          <div class="stat-value" id="selectedCount">0</div>
+          <div class="stat-note" id="selectedDateLabel">17.03.2026</div>
         </div>
         <div class="stat">
-          <div class="stat-label">За последние 30 дней</div>
+          <div class="stat-label">За 30 дней</div>
           <div class="stat-value" id="monthCount">0</div>
-          <div class="stat-note">инициативы + действующие меры</div>
+          <div class="stat-note">актуальная плотность</div>
         </div>
         <div class="stat">
           <div class="stat-label">Последняя синхронизация</div>
           <div class="stat-value" id="lastSync">—</div>
-          <div class="stat-note">лента новостей</div>
+          <div class="stat-note">лента + локальная база</div>
         </div>
       </div>
     </section>
 
-    <div class="grid">
-      <section class="panel">
-        <div class="panel-head">
+    <div id="screen-feed" class="screen active">
+      <div class="toolbar">
+        <input id="searchInput" class="search" type="search" placeholder="Поиск: вейпы, VPN, реклама, энергетики, табак..." />
+        <div class="row">
+          <select id="statusFilter" class="select">
+            <option value="all">Все статусы</option>
+            <option value="proposed">Предложили</option>
+            <option value="passed">Приняли / подписали</option>
+            <option value="active">Вступило в силу</option>
+            <option value="restricted">Ограничили / блокируют</option>
+          </select>
+          <select id="periodFilter" class="select">
+            <option value="365">12 месяцев</option>
+            <option value="180">6 месяцев</option>
+            <option value="90">90 дней</option>
+            <option value="30">30 дней</option>
+            <option value="all">За всё время</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="seg" id="quickFilters">
+        <button class="seg-btn active" data-tag="all">Все</button>
+        <button class="seg-btn" data-tag="вейпы">Вейпы</button>
+        <button class="seg-btn" data-tag="VPN">VPN</button>
+        <button class="seg-btn" data-tag="реклама">Реклама</button>
+        <button class="seg-btn" data-tag="табак">Табак</button>
+        <button class="seg-btn" data-tag="энергетики">Энергетики</button>
+        <button class="seg-btn" data-tag="интернет">Интернет</button>
+      </div>
+
+      <section class="section">
+        <div class="section-head">
           <div>
-            <div class="panel-title">Календарь ограничений</div>
-            <div class="panel-sub">Клик по дню открывает все события на конкретную дату</div>
+            <div class="section-title">Лента</div>
+            <div class="section-sub">Новые сверху</div>
+          </div>
+        </div>
+        <div id="feedList" class="cards"></div>
+      </section>
+    </div>
+
+    <div id="screen-calendar" class="screen">
+      <section class="section">
+        <div class="section-head">
+          <div>
+            <div class="section-title">Календарь</div>
+            <div class="section-sub">Нажми на день — откроются все события</div>
           </div>
         </div>
 
-        <div class="calendar-wrap">
-          <div class="calendar-controls">
-            <div class="calendar-month" id="calendarMonth">—</div>
+        <div class="panel">
+          <div class="calendar-head">
+            <div class="month-title" id="monthTitle">—</div>
             <div class="nav">
-              <button class="icon-btn" id="prevMonth" title="Назад">‹</button>
-              <button class="icon-btn" id="todayMonth" title="К текущему месяцу">•</button>
-              <button class="icon-btn" id="nextMonth" title="Вперёд">›</button>
+              <button id="prevMonth">‹</button>
+              <button id="goToday">•</button>
+              <button id="nextMonth">›</button>
             </div>
           </div>
-
           <div class="dow">
             <div>Пн</div><div>Вт</div><div>Ср</div><div>Чт</div><div>Пт</div><div>Сб</div><div>Вс</div>
           </div>
           <div id="calendarDays" class="days"></div>
         </div>
       </section>
+    </div>
 
-      <aside class="side">
-        <section class="panel">
-          <div class="panel-head">
-            <div>
-              <div class="panel-title">Сегодня и рядом</div>
-              <div class="panel-sub">Сначала — события на выбранную дату, ниже — ближайшие записи</div>
-            </div>
+    <div id="screen-timeline" class="screen">
+      <section class="section">
+        <div class="section-head">
+          <div>
+            <div class="section-title">Хронология</div>
+            <div class="section-sub">Сжатый режим</div>
           </div>
-          <div id="todayList" class="today-list"></div>
-        </section>
-
-        <section class="panel">
-          <div class="panel-head">
-            <div>
-              <div class="panel-title">Хронология</div>
-              <div class="panel-sub">Последние события сверху</div>
-            </div>
-          </div>
+        </div>
+        <div class="panel">
           <div id="timeline" class="timeline"></div>
-        </section>
+        </div>
+      </section>
+    </div>
 
-        <section class="panel">
-          <div class="panel-head">
-            <div>
-              <div class="panel-title">Легенда</div>
-              <div class="panel-sub">Как читается лента</div>
+    <div id="screen-data" class="screen">
+      <section class="section">
+        <div class="section-head">
+          <div>
+            <div class="section-title">Управление данными</div>
+            <div class="section-sub">Импорт, экспорт и ежедневное обновление</div>
+          </div>
+        </div>
+
+        <div class="panel" style="padding:14px;">
+          <div class="cards">
+            <div class="card">
+              <div class="card-title">Ежедневная синхронизация</div>
+              <div class="desc">
+                При открытии приложение пытается обновить ленту раз в день через RSS-поиск по новостям.
+                Для полностью надёжной ежедневной сборки лучше подключить свой backend или cron.
+              </div>
+              <div class="card-actions">
+                <button class="tiny" id="syncBtn2">Обновить сейчас</button>
+              </div>
+            </div>
+
+            <div class="card">
+              <div class="card-title">Экспорт базы</div>
+              <div class="desc">
+                Сохраняет текущую локальную базу событий в JSON.
+              </div>
+              <div class="card-actions">
+                <button class="tiny" id="exportBtn2">Скачать JSON</button>
+              </div>
+            </div>
+
+            <div class="card">
+              <div class="card-title">Импорт базы</div>
+              <div class="desc">
+                Загружает заранее подготовленный JSON с дополнительными ограничениями и инициативами.
+              </div>
+              <div class="card-actions">
+                <label class="tiny" for="importInput" style="cursor:pointer;">Выбрать JSON</label>
+                <input id="importInput" type="file" accept=".json" hidden />
+              </div>
             </div>
           </div>
-          <div class="legend">
-            <div class="legend-row">
-              <div><span class="dot" style="background:var(--violet)"></span>Предложили</div>
-              <div class="muted">законопроект, поправка, инициатива</div>
-            </div>
-            <div class="legend-row">
-              <div><span class="dot" style="background:var(--accent)"></span>Приняли / подписали</div>
-              <div class="muted">закон одобрен или подписан</div>
-            </div>
-            <div class="legend-row">
-              <div><span class="dot" style="background:var(--ok)"></span>Вступило в силу</div>
-              <div class="muted">норма уже действует</div>
-            </div>
-            <div class="legend-row">
-              <div><span class="dot" style="background:var(--danger)"></span>Ограничили / блокируют</div>
-              <div class="muted">практика блокировки или ограничительная мера</div>
-            </div>
-            <div class="footer-note">
-              Для прод-версии лучше подключить свой backend или cron-задачу. В чистом статическом HTML
-              ежедневная загрузка через публичные RSS-прокси может работать нестабильно.
-            </div>
-          </div>
-        </section>
-      </aside>
+        </div>
+      </section>
     </div>
   </div>
 
-  <div class="modal" id="modal">
-    <div class="modal-card">
-      <div class="modal-head">
+  <div class="tabbar">
+    <button class="tab active" data-screen="feed">
+      <span class="ico">◉</span><span>Лента</span>
+    </button>
+    <button class="tab" data-screen="calendar">
+      <span class="ico">◷</span><span>Календарь</span>
+    </button>
+    <button class="tab" data-screen="timeline">
+      <span class="ico">⋯</span><span>Хронология</span>
+    </button>
+    <button class="tab" data-screen="data">
+      <span class="ico">☰</span><span>Данные</span>
+    </button>
+  </div>
+
+  <div id="sheet" class="sheet">
+    <div class="sheet-card">
+      <div class="sheet-handle"></div>
+      <div class="sheet-head">
         <div>
-          <div class="panel-title" id="modalTitle">События дня</div>
-          <div class="panel-sub" id="modalSub">—</div>
+          <h3 class="sheet-title" id="sheetTitle">События дня</h3>
+          <div class="sheet-sub" id="sheetSub">—</div>
         </div>
-        <button class="icon-btn" id="closeModal">✕</button>
+        <button class="mini-btn" id="closeSheet">✕</button>
       </div>
-      <div class="modal-body" id="modalBody"></div>
+      <div id="sheetBody" class="cards"></div>
     </div>
   </div>
 
   <script>
-    // =========================
-    // Конфиг
-    // =========================
     const APP_TODAY = new Date('2026-03-17T12:00:00');
-    const STORAGE_KEY = 'rf_restrictions_calendar_v1';
-    const STORAGE_SYNC_KEY = 'rf_restrictions_last_sync_v1';
+    const STORAGE_KEY = 'radar_rf_data_v2';
+    const STORAGE_SYNC_KEY = 'radar_rf_last_sync_v2';
 
-    // Для демо: публичные прокси.
-    // В реальном использовании лучше заменить на свой backend/API.
     const RSS_SOURCES = [
       {
         name: 'Google News RU',
@@ -740,285 +877,510 @@
     ];
 
     const SEARCH_QUERIES = [
-      'Россия запретили OR ограничили OR блокировка OR законопроект OR штрафы OR запрет site:duma.gov.ru',
-      'Россия запретили OR ограничили OR законопроект OR блокировка site:rbc.ru',
-      'Россия запретили OR ограничили OR законопроект OR блокировка site:interfax.ru',
-      'Россия запретили OR ограничили OR законопроект OR блокировка site:tass.ru',
-      'Роскомнадзор блокировка запрет Россия',
-      'Госдума законопроект запрет Россия'
+      'Россия запрет ограничение законопроект блокировка Госдума',
+      'Россия запретили ограничили вступил в силу Госдума',
+      'Россия блокировка сайтов Роскомнадзор законопроект',
+      'Россия вейпы запрет законопроект',
+      'Россия VPN штрафы закон',
+      'Россия реклама запрет вступил в силу'
     ];
 
-    // =========================
-    // Стартовая база
-    // =========================
     const seedEvents = [
       {
-        id: '2025-03-19-tobacco-blocking-bill',
-        date: '2025-03-19',
-        status: 'proposed',
-        title: 'Предложен внесудебный механизм блокировки сайтов с дистанционной продажей табака и никотинсодержащей продукции',
-        description: 'Законопроект переводит такие сайты на более быстрый механизм блокировки без судебной процедуры.',
-        tags: ['табак', 'вейпы', 'блокировка', 'онлайн-торговля'],
-        source: 'Госдума',
-        url: 'https://duma.gov.ru/news/61084/'
+        id:'e1',
+        date:'2025-03-19',
+        status:'proposed',
+        title:'Внесён законопроект о внесудебной блокировке сайтов с дистанционной продажей табака и никотинсодержащей продукции',
+        description:'Предлагается ускоренный механизм ограничения доступа к сайтам, где дистанционно продают табачную и никотинсодержащую продукцию.',
+        tags:['табак','вейпы','блокировка','интернет'],
+        source:'Госдума',
+        url:'https://duma.gov.ru/news/61084/'
       },
       {
-        id: '2025-03-25-extremist-ads-ban-law',
-        date: '2025-03-25',
-        status: 'passed',
-        title: 'Принят закон о запрете рекламы на ресурсах организаций, признанных нежелательными или экстремистскими',
-        description: 'Ограничение касается рекламного размещения на таких информационных ресурсах.',
-        tags: ['реклама', 'экстремизм', 'нежелательные организации', 'соцсети'],
-        source: 'Госдума',
-        url: 'https://duma.gov.ru/news/61138/'
+        id:'e2',
+        date:'2025-03-25',
+        status:'passed',
+        title:'Принят закон о запрете рекламы на ресурсах экстремистских и нежелательных организаций',
+        description:'Запрещается размещать рекламу на соответствующих информационных ресурсах; далее норма была подписана Президентом.',
+        tags:['реклама','экстремизм','интернет'],
+        source:'Госдума',
+        url:'https://duma.gov.ru/news/61138/'
       },
       {
-        id: '2025-04-07-extremist-ads-law-signed',
-        date: '2025-04-07',
-        status: 'passed',
-        title: 'Официально опубликован закон №72-ФЗ о запрете рекламы на ресурсах экстремистских и нежелательных организаций',
-        description: 'Норма получила официальный статус федерального закона.',
-        tags: ['реклама', '72-ФЗ', 'экстремизм', 'закон'],
-        source: 'Официальное опубликование правовых актов',
-        url: 'https://publication.pravo.gov.ru/document/0001202504070018'
+        id:'e3',
+        date:'2025-04-07',
+        status:'passed',
+        title:'Подписан федеральный закон №72-ФЗ о запрете рекламы на ресурсах экстремистских и нежелательных организаций',
+        description:'Официально опубликован федеральный закон, установивший запрет на такую рекламу.',
+        tags:['72-ФЗ','реклама','экстремизм'],
+        source:'Официальное опубликование',
+        url:'https://publication.pravo.gov.ru/document/0001202504070018'
       },
       {
-        id: '2025-06-03-vapes-total-ban-support',
-        date: '2025-06-03',
-        status: 'proposed',
-        title: 'В Госдуме заявили о готовности поддержать полный запрет продажи вейпов',
-        description: 'Политически оформлен сигнал в пользу дальнейшего ужесточения регулирования вейпов.',
-        tags: ['вейпы', 'запрет', 'инициатива'],
-        source: 'Госдума',
-        url: 'https://duma.gov.ru/news/61541/'
+        id:'e4',
+        date:'2025-06-03',
+        status:'proposed',
+        title:'В Госдуме заявили о готовности поддержать полный запрет продажи вейпов',
+        description:'Публично подтверждена готовность поддержать более жёсткое регулирование и полный запрет продаж вейпов.',
+        tags:['вейпы','запрет','инициатива'],
+        source:'Госдума',
+        url:'https://duma.gov.ru/news/61541/'
       },
       {
-        id: '2025-07-15-extremism-search-fines-proposed',
-        date: '2025-07-15',
-        status: 'proposed',
-        title: 'Предложены штрафы за умышленный поиск экстремистских материалов и доступ к ним, в том числе с VPN',
-        description: 'Поправки внесли ответственность за целенаправленный поиск материалов из федерального списка экстремистских материалов.',
-        tags: ['VPN', 'экстремизм', 'штрафы', 'интернет'],
-        source: 'РБК',
-        url: 'https://www.rbc.ru/politics/15/07/2025/6876b8b79a794731e7a8bd4c'
+        id:'e5',
+        date:'2025-07-15',
+        status:'proposed',
+        title:'Предложены штрафы за умышленный поиск экстремистских материалов и доступ к ним, в том числе с использованием VPN',
+        description:'Внесены поправки, вводящие ответственность за целенаправленный поиск экстремистских материалов из соответствующего перечня.',
+        tags:['VPN','экстремизм','штрафы','интернет'],
+        source:'РБК',
+        url:'https://www.rbc.ru/politics/15/07/2025/6876b8b79a794731e7a8bd4c'
       },
       {
-        id: '2025-07-22-extremism-search-law-adopted',
-        date: '2025-07-22',
-        status: 'passed',
-        title: 'Госдума приняла закон о штрафах за поиск экстремистских материалов и рекламу VPN',
-        description: 'Закон прошёл окончательное чтение в нижней палате.',
-        tags: ['VPN', 'экстремизм', 'штрафы', 'реклама VPN'],
-        source: 'Интерфакс',
-        url: 'https://www.interfax.ru/russia/1037429'
+        id:'e6',
+        date:'2025-07-15',
+        status:'proposed',
+        title:'Предложено ужесточить правила рекламы энергетиков',
+        description:'Инициатива была направлена на более жёсткие ограничения рекламных сообщений для безалкогольных тонизирующих напитков.',
+        tags:['энергетики','реклама','инициатива'],
+        source:'Госдума',
+        url:'https://duma.gov.ru/news/61803/'
       },
       {
-        id: '2025-07-31-extremism-search-law-signed',
-        date: '2025-07-31',
-        status: 'passed',
-        title: 'Подписан федеральный закон №281-ФЗ о штрафах за поиск экстремистских материалов и рекламу VPN',
-        description: 'Документ официально опубликован. Для части норм установлен срок вступления в силу с 1 сентября 2025 года.',
-        tags: ['281-ФЗ', 'VPN', 'экстремизм', 'КоАП'],
-        source: 'Официальное опубликование правовых актов',
-        url: 'https://publication.pravo.gov.ru/document/0001202507310012'
+        id:'e7',
+        date:'2025-07-22',
+        status:'passed',
+        title:'Госдума приняла закон о штрафах за поиск экстремистских материалов и рекламу VPN',
+        description:'Закон вводит штрафы за рекламу VPN, а также ответственность за умышленный поиск экстремистских материалов.',
+        tags:['VPN','экстремизм','штрафы'],
+        source:'Интерфакс',
+        url:'https://www.interfax.ru/russia/1037429'
       },
       {
-        id: '2025-08-11-masked-obscenity-bill',
-        date: '2025-08-11',
-        status: 'proposed',
-        title: 'Внесён законопроект о блокировке материалов с замаскированной нецензурной бранью',
-        description: 'Инициатива затрагивает сайты и соцсети, где мат скрывают символами или иными способами.',
-        tags: ['контент', 'блокировка', 'мат', 'законопроект'],
-        source: 'РБК',
-        url: 'https://www.rbc.ru/rbcfreenews/6899b1f39a7947c586a1e7ed'
+        id:'e8',
+        date:'2025-07-31',
+        status:'passed',
+        title:'Подписан федеральный закон №281-ФЗ о штрафах за поиск экстремистских материалов и рекламу VPN',
+        description:'Закон официально опубликован после прохождения палат парламента.',
+        tags:['281-ФЗ','VPN','экстремизм','КоАП'],
+        source:'Официальное опубликование',
+        url:'https://publication.pravo.gov.ru/document/0001202507310012'
       },
       {
-        id: '2025-08-22-regions-vape-ban-idea',
-        date: '2025-08-22',
-        status: 'proposed',
-        title: 'Поддержана идея дать регионам право полностью запрещать продажу вейпов',
-        description: 'Обсуждается передача субъектам права на полный запрет оборота вейпов на своей территории.',
-        tags: ['вейпы', 'регионы', 'запрет', 'инициатива'],
-        source: 'РБК',
-        url: 'https://www.rbc.ru/society/22/08/2025/68a8d9959a7947885bbdfe8b'
+        id:'e9',
+        date:'2025-08-21',
+        status:'restricted',
+        title:'С 1 сентября 2025 начали действовать ограничения и штрафные риски за рекламу на заблокированных и запрещённых ресурсах',
+        description:'На практике это затронуло рекламные размещения на платформах, доступ к которым ограничен или которые подпадают под действие нового регулирования.',
+        tags:['реклама','ограничение','интернет'],
+        source:'РБК',
+        url:'https://www.rbc.ru/life/news/68a6f0869a794767a7ac8ac6'
       },
       {
-        id: '2025-10-21-energy-drink-ads-law',
-        date: '2025-10-21',
-        status: 'passed',
-        title: 'Ужесточены требования к рекламе энергетиков',
-        description: 'Реклама энергетических напитков не должна обращаться к несовершеннолетним и сообщать о полезности за счёт витаминов.',
-        tags: ['энергетики', 'реклама', 'несовершеннолетние'],
-        source: 'Госдума',
-        url: 'https://duma.gov.ru/news/62296/'
+        id:'e10',
+        date:'2025-08-29',
+        status:'restricted',
+        title:'Подтверждено действие запрета на использование иностранных мессенджеров сотрудниками госорганов, банков и операторов связи',
+        description:'В материалах Правительства отдельно отмечалось, что этот запрет уже действует в составе антифрод-регулирования.',
+        tags:['мессенджеры','госорганы','банки','ограничение'],
+        source:'Правительство РФ',
+        url:'https://government.ru/docs/56060/'
       },
       {
-        id: '2025-11-18-tobacco-licensing-bill',
-        date: '2025-11-18',
-        status: 'proposed',
-        title: 'Внесён законопроект о лицензировании продаж табачной и никотинсодержащей продукции',
-        description: 'Проект предполагает запрет торговли без лицензии после переходного периода.',
-        tags: ['табак', 'вейпы', 'лицензирование', 'торговля'],
-        source: 'РБК',
-        url: 'https://www.rbc.ru/business/18/11/2025/691c5a989a7947673061f327'
+        id:'e11',
+        date:'2025-10-21',
+        status:'passed',
+        title:'Принят закон об ужесточении требований к рекламе энергетических напитков',
+        description:'В рекламе энергетиков запретили обращаться к несовершеннолетним и использовать отдельные мотивы о якобы полезности.',
+        tags:['энергетики','реклама','закон'],
+        source:'Госдума',
+        url:'https://duma.gov.ru/news/62296/'
       },
       {
-        id: '2025-12-05-total-vape-ban-bill',
-        date: '2025-12-05',
-        status: 'proposed',
-        title: 'Появился законопроект о полном запрете оптовой и розничной продажи вейпов и жидкостей',
-        description: 'Инициатива нацелена на дальнейшее сокращение доступности никотинсодержащих устройств.',
-        tags: ['вейпы', 'полный запрет', 'законопроект'],
-        source: 'СОЗД',
-        url: 'https://sozd.duma.gov.ru/bill/1089575-8'
+        id:'e12',
+        date:'2025-11-18',
+        status:'proposed',
+        title:'Подготовлены поправки о праве регионов вводить полный запрет розничной продажи вейпов',
+        description:'Обсуждалась модель, при которой субъекты РФ получат право полностью запрещать розничную продажу электронных сигарет и никотиновых жидкостей.',
+        tags:['вейпы','регионы','инициатива'],
+        source:'РБК',
+        url:'https://www.rbc.ru/newspaper/2025/11/19/691c5a989a7947673061f327'
       },
       {
-        id: '2025-12-17-stops-tobacco-ban',
-        date: '2025-12-17',
-        status: 'passed',
-        title: 'Принят закон о запрете продажи табака и вейпов на остановках',
-        description: 'Запрет принят с отдельными исключениями для некоторых населённых пунктов; вступление предусмотрено позже.',
-        tags: ['табак', 'вейпы', 'остановки', 'запрет продажи'],
-        source: 'РБК',
-        url: 'https://www.rbc.ru/politics/17/12/2025/69427d079a7947730433838f'
+        id:'e13',
+        date:'2025-11-27',
+        status:'proposed',
+        title:'Внесён проект о полном запрете оптовой и розничной продажи вейпов и жидкостей',
+        description:'В СОЗД зарегистрирован законопроект, предусматривающий максимально жёсткий вариант регулирования оборота вейпов.',
+        tags:['вейпы','полный запрет','законопроект'],
+        source:'СОЗД',
+        url:'https://sozd.duma.gov.ru/bill/1081612-8'
       },
       {
-        id: '2025-12-18-block-online-tobacco-law',
-        date: '2025-12-18',
-        status: 'passed',
-        title: 'Госдума приняла закон о блокировке сайтов, продающих табак и вейпы онлайн',
-        description: 'Закреплён ускоренный порядок блокировки таких страниц.',
-        tags: ['табак', 'вейпы', 'блокировка сайтов', 'онлайн'],
-        source: 'РБК',
-        url: 'https://www.rbc.ru/rbcfreenews/6943f11b9a7947d9c458dd24'
+        id:'e14',
+        date:'2025-12-17',
+        status:'passed',
+        title:'Госдума приняла закон о запрете продажи сигарет и вейпов на остановках',
+        description:'Запрет принят с исключением для случаев, когда остановка является единственной точкой торговли в населённом пункте.',
+        tags:['табак','вейпы','остановки','запрет продажи'],
+        source:'РБК',
+        url:'https://www.rbc.ru/politics/17/12/2025/69427d079a7947730433838f'
       },
       {
-        id: '2026-03-01-tobacco-websites-active',
-        date: '2026-03-01',
-        status: 'active',
-        title: 'Вступила в силу быстрая блокировка сайтов, предлагающих купить онлайн сигареты, кальяны, вейпы и электронные сигареты',
-        description: 'Такие сайты включаются в реестр запрещённой информации и могут блокироваться без суда в течение суток.',
-        tags: ['табак', 'вейпы', 'блокировка', 'вступило в силу'],
-        source: 'Госдума',
-        url: 'https://duma.gov.ru/news/63121/'
+        id:'e15',
+        date:'2025-12-18',
+        status:'passed',
+        title:'Принят закон о блокировке сайтов, продающих табак и вейпы онлайн',
+        description:'Закреплён ускоренный механизм ограничения доступа к сайтам с дистанционной продажей табачной и никотинсодержащей продукции.',
+        tags:['табак','вейпы','блокировка','интернет'],
+        source:'РБК',
+        url:'https://www.rbc.ru/rbcfreenews/6943f11b9a7947d9c458dd24'
       },
       {
-        id: '2026-03-01-energy-drink-ads-active',
-        date: '2026-03-01',
-        status: 'active',
-        title: 'Вступили в силу ограничения рекламы энергетиков',
-        description: 'Реклама не должна быть адресована несовершеннолетним и не должна намекать на пользу из-за витаминов или биодобавок.',
-        tags: ['энергетики', 'реклама', 'вступило в силу'],
-        source: 'Госдума',
-        url: 'https://duma.gov.ru/news/63121/'
+        id:'e16',
+        date:'2026-01-22',
+        status:'restricted',
+        title:'Разъяснено, что штрафы за использование VPN не планируются, но запрет на рекламу VPN уже действует',
+        description:'Это важно для интерфейса: само использование VPN и реклама VPN — разные категории событий, и их нельзя смешивать.',
+        tags:['VPN','разъяснение','реклама'],
+        source:'Интерфакс',
+        url:'https://www.interfax.ru/russia/1068922'
       },
       {
-        id: '2026-03-01-medics-online-study-ban-active',
-        date: '2026-03-01',
-        status: 'active',
-        title: 'Вступил в силу запрет на применение исключительно электронного и дистанционного обучения в медицине и фармацевтике',
-        description: 'Норма направлена на ужесточение требований к профессиональной подготовке медиков и фармацевтов.',
-        tags: ['медицина', 'образование', 'дистанционное обучение', 'вступило в силу'],
-        source: 'Госдума',
-        url: 'https://duma.gov.ru/news/60968/'
+        id:'e17',
+        date:'2026-03-01',
+        status:'active',
+        title:'Вступила в силу досудебная блокировка сайтов с дистанционной продажей сигарет, кальянов, вейпов и электронных сигарет',
+        description:'Такие сайты включаются в реестр запрещённой информации, решение принимается без суда.',
+        tags:['табак','вейпы','блокировка','вступило в силу'],
+        source:'Госдума',
+        url:'https://duma.gov.ru/news/63121/'
+      },
+      {
+        id:'e18',
+        date:'2026-03-01',
+        status:'active',
+        title:'Вступили в силу ограничения рекламы энергетиков',
+        description:'Запрещено адресовать такую рекламу несовершеннолетним и ссылаться на наличие витаминов или БАД как на основание полезности.',
+        tags:['энергетики','реклама','вступило в силу'],
+        source:'Госдума',
+        url:'https://duma.gov.ru/news/63121/'
+      },
+      {
+        id:'e19',
+        date:'2026-03-01',
+        status:'active',
+        title:'Вступил в силу запрет исключительно дистанционного и электронного обучения в медицине и фармацевтике',
+        description:'Норма усилила требования к подготовке специалистов в медицинской и фармацевтической сферах.',
+        tags:['образование','медицина','ограничение','вступило в силу'],
+        source:'Госдума',
+        url:'https://duma.gov.ru/news/63121/'
+      },
+      {
+        id:'e20',
+        date:'2026-03-10',
+        status:'restricted',
+        title:'ФАС разъяснила применение запрета рекламы на ресурсах, доступ к которым ограничен',
+        description:'Разъяснение касается того, как применять уже действующий запрет на размещение рекламы на отдельных ресурсах.',
+        tags:['реклама','разъяснение','интернет'],
+        source:'РБК',
+        url:'https://www.rbc.ru/technology_and_media/10/03/2026/69b003359a7947e880920e30'
       }
     ];
 
-    // =========================
-    // Состояние
-    // =========================
     let state = {
       events: loadEvents(),
-      selectedDate: formatDate(APP_TODAY),
       monthCursor: new Date(APP_TODAY.getFullYear(), APP_TODAY.getMonth(), 1),
+      selectedDate: formatDate(APP_TODAY),
       search: '',
       status: 'all',
-      period: '365'
+      period: '365',
+      quickTag: 'all'
     };
 
-    // =========================
-    // Инициализация
-    // =========================
-    const $ = (sel) => document.querySelector(sel);
-    const $$ = (sel) => Array.from(document.querySelectorAll(sel));
+    const $ = (s) => document.querySelector(s);
+    const $$ = (s) => Array.from(document.querySelectorAll(s));
 
-    $('#searchInput').addEventListener('input', (e) => {
-      state.search = e.target.value.trim().toLowerCase();
-      render();
-    });
+    init();
 
-    $('#statusFilter').addEventListener('change', (e) => {
-      state.status = e.target.value;
-      render();
-    });
+    function init(){
+      $('#todayLabel').textContent = formatHuman(APP_TODAY);
+      bindUI();
+      renderAll();
+      tryDailySync();
+    }
 
-    $('#periodFilter').addEventListener('change', (e) => {
-      state.period = e.target.value;
-      render();
-    });
+    function bindUI(){
+      $('#searchInput').addEventListener('input', e => {
+        state.search = e.target.value.trim().toLowerCase();
+        renderAll();
+      });
 
-    $('#prevMonth').addEventListener('click', () => {
-      state.monthCursor = new Date(state.monthCursor.getFullYear(), state.monthCursor.getMonth() - 1, 1);
-      renderCalendar();
-    });
+      $('#statusFilter').addEventListener('change', e => {
+        state.status = e.target.value;
+        renderAll();
+      });
 
-    $('#nextMonth').addEventListener('click', () => {
-      state.monthCursor = new Date(state.monthCursor.getFullYear(), state.monthCursor.getMonth() + 1, 1);
-      renderCalendar();
-    });
+      $('#periodFilter').addEventListener('change', e => {
+        state.period = e.target.value;
+        renderAll();
+      });
 
-    $('#todayMonth').addEventListener('click', () => {
-      state.monthCursor = new Date(APP_TODAY.getFullYear(), APP_TODAY.getMonth(), 1);
-      state.selectedDate = formatDate(APP_TODAY);
-      render();
-    });
+      $$('#quickFilters .seg-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          $$('#quickFilters .seg-btn').forEach(x => x.classList.remove('active'));
+          btn.classList.add('active');
+          state.quickTag = btn.dataset.tag;
+          renderAll();
+        });
+      });
 
-    $('#syncBtn').addEventListener('click', async () => {
-      $('#syncBtn').disabled = true;
-      $('#syncBtn').textContent = 'Обновляю…';
-      try {
+      $$('.tab').forEach(tab => {
+        tab.addEventListener('click', () => {
+          $$('.tab').forEach(x => x.classList.remove('active'));
+          tab.classList.add('active');
+          const target = tab.dataset.screen;
+          $$('.screen').forEach(x => x.classList.remove('active'));
+          $('#screen-' + target).classList.add('active');
+        });
+      });
+
+      $('#prevMonth').addEventListener('click', () => {
+        state.monthCursor = new Date(state.monthCursor.getFullYear(), state.monthCursor.getMonth() - 1, 1);
+        renderCalendar();
+      });
+
+      $('#nextMonth').addEventListener('click', () => {
+        state.monthCursor = new Date(state.monthCursor.getFullYear(), state.monthCursor.getMonth() + 1, 1);
+        renderCalendar();
+      });
+
+      $('#goToday').addEventListener('click', () => {
+        state.monthCursor = new Date(APP_TODAY.getFullYear(), APP_TODAY.getMonth(), 1);
+        state.selectedDate = formatDate(APP_TODAY);
+        renderAll();
+      });
+
+      $('#openTodayBtn').addEventListener('click', () => openDaySheet(state.selectedDate));
+      $('#closeSheet').addEventListener('click', closeSheet);
+      $('#sheet').addEventListener('click', e => {
+        if(e.target.id === 'sheet') closeSheet();
+      });
+
+      $('#syncBtn').addEventListener('click', manualSync);
+      $('#syncBtn2').addEventListener('click', manualSync);
+      $('#exportBtn').addEventListener('click', exportJSON);
+      $('#exportBtn2').addEventListener('click', exportJSON);
+      $('#importInput').addEventListener('change', importJSON);
+    }
+
+    async function manualSync(){
+      const btns = ['#syncBtn','#syncBtn2'].map(sel => $(sel)).filter(Boolean);
+      btns.forEach(b => { b.disabled = true; b.textContent = '…'; });
+
+      try{
         await syncNews();
-      } catch (e) {
+        alert('Лента обновлена.');
+      }catch(e){
         console.error(e);
-        alert('Не удалось обновить ленту. Проверь подключение или замени RSS-прокси в коде.');
-      } finally {
-        $('#syncBtn').disabled = false;
-        $('#syncBtn').textContent = 'Обновить ленту';
+        alert('Не удалось обновить ленту. Для стабильной ежедневной работы лучше подключить свой backend/RSS proxy.');
+      }finally{
+        btns.forEach(b => { b.disabled = false; b.textContent = b.id === 'syncBtn2' ? 'Обновить сейчас' : '↻'; });
       }
-    });
+    }
 
-    $('#exportBtn').addEventListener('click', exportJSON);
-    $('#importInput').addEventListener('change', importJSON);
-    $('#closeModal').addEventListener('click', closeModal);
-    $('#modal').addEventListener('click', (e) => {
-      if (e.target.id === 'modal') closeModal();
-    });
+    function renderAll(){
+      renderStats();
+      renderFeed();
+      renderCalendar();
+      renderTimeline();
+      updateLastSyncUI();
+    }
 
-    document.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape') closeModal();
-    });
+    function getFilteredEvents(){
+      let items = [...state.events].sort((a,b) => b.date.localeCompare(a.date));
 
-    render();
-    tryDailySync();
+      if(state.period !== 'all'){
+        const days = Number(state.period);
+        const minDate = addDays(APP_TODAY, -days);
+        items = items.filter(e => new Date(e.date + 'T12:00:00') >= minDate && new Date(e.date + 'T12:00:00') <= APP_TODAY);
+      }
 
-    // =========================
-    // Данные
-    // =========================
+      if(state.status !== 'all'){
+        items = items.filter(e => e.status === state.status);
+      }
+
+      if(state.quickTag !== 'all'){
+        items = items.filter(e => (e.tags || []).some(t => String(t).toLowerCase() === state.quickTag.toLowerCase()));
+      }
+
+      if(state.search){
+        items = items.filter(e => {
+          const hay = [e.title, e.description, e.source, ...(e.tags || [])].join(' ').toLowerCase();
+          return hay.includes(state.search);
+        });
+      }
+
+      return items;
+    }
+
+    function renderStats(){
+      const items = getFilteredEvents();
+      $('#totalCount').textContent = items.length;
+
+      const onSelected = items.filter(e => e.date === state.selectedDate);
+      $('#selectedCount').textContent = onSelected.length;
+      $('#selectedDateLabel').textContent = formatShort(state.selectedDate);
+
+      const monthAgo = addDays(APP_TODAY, -30);
+      $('#monthCount').textContent = items.filter(e => new Date(e.date + 'T12:00:00') >= monthAgo).length;
+    }
+
+    function renderFeed(){
+      const items = getFilteredEvents();
+      const container = $('#feedList');
+
+      if(!items.length){
+        container.innerHTML = '<div class="empty">Ничего не найдено по текущим фильтрам.</div>';
+        return;
+      }
+
+      container.innerHTML = items.slice(0, 40).map(renderCard).join('');
+      bindOpenDayBtns(container);
+    }
+
+    function renderTimeline(){
+      const items = getFilteredEvents().slice(0, 25);
+      const container = $('#timeline');
+
+      if(!items.length){
+        container.innerHTML = '<div class="empty">Пока пусто.</div>';
+        return;
+      }
+
+      container.innerHTML = items.map(ev => `
+        <div class="timeline-item">
+          <div class="timeline-date">${escapeHtml(formatHuman(ev.date))} · ${escapeHtml(labelStatus(ev.status))}</div>
+          <div class="timeline-title">${escapeHtml(ev.title)}</div>
+          <div class="timeline-desc">${escapeHtml(ev.description)}</div>
+        </div>
+      `).join('');
+    }
+
+    function renderCalendar(){
+      const month = state.monthCursor.getMonth();
+      const year = state.monthCursor.getFullYear();
+      $('#monthTitle').textContent = monthName(month) + ' ' + year;
+
+      const first = new Date(year, month, 1);
+      let firstWeekday = first.getDay();
+      if(firstWeekday === 0) firstWeekday = 7;
+
+      const startOffset = firstWeekday - 1;
+      const grid = [];
+      for(let i=0;i<42;i++){
+        grid.push(new Date(year, month, 1 - startOffset + i));
+      }
+
+      const map = buildEventsByDate(getFilteredEvents());
+      $('#calendarDays').innerHTML = grid.map(d => {
+        const ds = formatDate(d);
+        const current = d.getMonth() === month;
+        const isToday = ds === formatDate(APP_TODAY);
+        const events = map[ds] || [];
+        const dots = buildDots(events);
+
+        return `
+          <div class="day ${current ? '' : 'muted'} ${isToday ? 'today' : ''}" data-date="${ds}">
+            <div class="day-num">
+              <span>${d.getDate()}</span>
+              ${events.length ? `<span class="badge">${events.length}</span>` : ''}
+            </div>
+            <div class="dots">${dots}</div>
+          </div>
+        `;
+      }).join('');
+
+      $$('#calendarDays .day').forEach(el => {
+        el.addEventListener('click', () => {
+          state.selectedDate = el.dataset.date;
+          renderStats();
+          openDaySheet(el.dataset.date);
+        });
+      });
+    }
+
+    function buildDots(events){
+      const colors = [];
+      if(events.some(e => e.status === 'proposed')) colors.push('var(--violet)');
+      if(events.some(e => e.status === 'passed')) colors.push('var(--blue)');
+      if(events.some(e => e.status === 'active')) colors.push('var(--green)');
+      if(events.some(e => e.status === 'restricted')) colors.push('var(--red)');
+
+      return colors.slice(0,4).map(c => `<span class="dot" style="background:${c}"></span>`).join('');
+    }
+
+    function openDaySheet(dateStr){
+      const items = getFilteredEvents().filter(e => e.date === dateStr);
+      $('#sheetTitle').textContent = 'События дня';
+      $('#sheetSub').textContent = formatHuman(dateStr);
+
+      $('#sheetBody').innerHTML = items.length
+        ? items.map(renderCard).join('')
+        : '<div class="empty">На эту дату по текущим фильтрам событий нет.</div>';
+
+      bindOpenDayBtns($('#sheetBody'));
+      $('#sheet').classList.add('open');
+    }
+
+    function closeSheet(){
+      $('#sheet').classList.remove('open');
+    }
+
+    function bindOpenDayBtns(root){
+      root.querySelectorAll('[data-open-date]').forEach(btn => {
+        btn.addEventListener('click', () => openDaySheet(btn.dataset.openDate));
+      });
+    }
+
+    function renderCard(ev){
+      return `
+        <article class="card">
+          <div class="card-title">${escapeHtml(ev.title)}</div>
+          <div class="meta">${escapeHtml(formatHuman(ev.date))} · ${escapeHtml(ev.source)}</div>
+          <div class="desc">${escapeHtml(ev.description)}</div>
+          <div class="chips">
+            <span class="chip status-${ev.status}">${escapeHtml(labelStatus(ev.status))}</span>
+            ${(ev.tags || []).map(tag => `<span class="chip">${escapeHtml(tag)}</span>`).join('')}
+          </div>
+          <div class="card-actions">
+            <a class="tiny" href="${escapeAttr(ev.url || '#')}" target="_blank" rel="noopener noreferrer">Источник</a>
+            <button class="tiny" data-open-date="${escapeAttr(ev.date)}">День</button>
+          </div>
+        </article>
+      `;
+    }
+
+    function labelStatus(v){
+      switch(v){
+        case 'proposed': return 'Предложили';
+        case 'passed': return 'Приняли / подписали';
+        case 'active': return 'Вступило в силу';
+        case 'restricted': return 'Ограничили / блокируют';
+        default: return v;
+      }
+    }
+
     function loadEvents(){
       try{
         const raw = localStorage.getItem(STORAGE_KEY);
-        if(!raw){
-          localStorage.setItem(STORAGE_KEY, JSON.stringify(seedEvents));
-          return [...seedEvents];
+        if(raw){
+          const parsed = JSON.parse(raw);
+          if(Array.isArray(parsed) && parsed.length) return normalizeEvents(parsed);
         }
-        const parsed = JSON.parse(raw);
-        if(Array.isArray(parsed) && parsed.length){
-          return normalizeEvents(parsed);
-        }
-      }catch(e){
-        console.warn('Ошибка чтения локальной базы, беру seed.', e);
-      }
-      return [...seedEvents];
+      }catch(e){}
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(seedEvents));
+      return normalizeEvents(seedEvents);
     }
 
     function saveEvents(){
@@ -1028,238 +1390,19 @@
     function normalizeEvents(arr){
       return arr
         .filter(Boolean)
-        .map(item => ({
-          id: item.id || cryptoRandomId(),
-          date: item.date,
-          status: item.status || 'proposed',
-          title: item.title || 'Без названия',
-          description: item.description || '',
-          tags: Array.isArray(item.tags) ? item.tags : [],
-          source: item.source || 'Источник',
-          url: item.url || '#'
+        .map(x => ({
+          id: x.id || randomId(),
+          date: x.date,
+          status: x.status || 'proposed',
+          title: x.title || 'Без названия',
+          description: x.description || '',
+          tags: Array.isArray(x.tags) ? x.tags : [],
+          source: x.source || 'Источник',
+          url: x.url || '#'
         }))
         .sort((a,b) => b.date.localeCompare(a.date));
     }
 
-    // =========================
-    // Рендер
-    // =========================
-    function render(){
-      renderStats();
-      renderCalendar();
-      renderTodayList();
-      renderTimeline();
-      updateLastSyncUI();
-    }
-
-    function renderStats(){
-      const filtered = getFilteredEvents();
-      $('#totalCount').textContent = filtered.length;
-
-      const todayStr = formatDate(APP_TODAY);
-      const todayEvents = filtered.filter(e => e.date === todayStr);
-      $('#todayCount').textContent = todayEvents.length;
-
-      const monthAgo = addDays(APP_TODAY, -30);
-      const recent = filtered.filter(e => new Date(e.date) >= monthAgo && new Date(e.date) <= APP_TODAY);
-      $('#monthCount').textContent = recent.length;
-    }
-
-    function renderCalendar(){
-      const month = state.monthCursor.getMonth();
-      const year = state.monthCursor.getFullYear();
-      $('#calendarMonth').textContent = monthName(month) + ' ' + year;
-
-      const first = new Date(year, month, 1);
-      const last = new Date(year, month + 1, 0);
-
-      let firstWeekday = first.getDay();
-      if (firstWeekday === 0) firstWeekday = 7; // воскресенье -> 7
-
-      const totalGrid = 42;
-      const startOffset = firstWeekday - 1;
-
-      const grid = [];
-      for(let i = 0; i < totalGrid; i++){
-        const d = new Date(year, month, 1 - startOffset + i);
-        grid.push(d);
-      }
-
-      const counts = buildCountMap(getFilteredEvents());
-      const dayEventsMap = buildEventsByDate(getFilteredEvents());
-
-      $('#calendarDays').innerHTML = grid.map(d => {
-        const ds = formatDate(d);
-        const isCurrent = d.getMonth() === month;
-        const isToday = ds === formatDate(APP_TODAY);
-        const dayEvents = dayEventsMap[ds] || [];
-        const preview = dayEvents.slice(0,2).map(ev =>
-          `<div class="day-pill">${escapeHtml(ev.title)}</div>`
-        ).join('');
-
-        return `
-          <div class="day ${isCurrent ? '' : 'muted'} ${isToday ? 'today' : ''}" data-date="${ds}">
-            <div class="day-num">
-              <span>${d.getDate()}</span>
-              ${counts[ds] ? `<span class="day-count">${counts[ds]}</span>` : ''}
-            </div>
-            <div class="day-list">${preview}</div>
-          </div>
-        `;
-      }).join('');
-
-      $$('#calendarDays .day').forEach(el => {
-        el.addEventListener('click', () => {
-          state.selectedDate = el.dataset.date;
-          renderTodayList();
-          openDayModal(el.dataset.date);
-        });
-      });
-    }
-
-    function renderTodayList(){
-      const filtered = getFilteredEvents();
-      const selected = filtered
-        .filter(e => e.date === state.selectedDate)
-        .sort((a,b) => b.date.localeCompare(a.date));
-
-      const upcoming = filtered
-        .filter(e => e.date !== state.selectedDate)
-        .slice(0, 6);
-
-      const list = [...selected, ...upcoming];
-
-      if(!list.length){
-        $('#todayList').innerHTML = `<div class="empty">По текущим фильтрам событий не найдено.</div>`;
-        return;
-      }
-
-      $('#todayList').innerHTML = list.map(ev => eventCard(ev)).join('');
-    }
-
-    function renderTimeline(){
-      const filtered = getFilteredEvents().slice(0, 18);
-      if(!filtered.length){
-        $('#timeline').innerHTML = `<div class="empty">Пока пусто.</div>`;
-        return;
-      }
-
-      $('#timeline').innerHTML = filtered.map(ev => `
-        <div class="timeline-item">
-          <div class="timeline-date">${formatDateHuman(ev.date)} · ${escapeHtml(statusLabel(ev.status))}</div>
-          <div class="timeline-title">${escapeHtml(ev.title)}</div>
-          <div class="timeline-desc">${escapeHtml(ev.description)}</div>
-          <div class="chips" style="margin-top:8px;">
-            <span class="chip status-${ev.status}">${escapeHtml(statusLabel(ev.status))}</span>
-            ${ev.tags.slice(0,3).map(tag => `<span class="chip">${escapeHtml(tag)}</span>`).join('')}
-          </div>
-        </div>
-      `).join('');
-    }
-
-    function eventCard(ev){
-      return `
-        <article class="event">
-          <div class="event-top">
-            <div>
-              <div class="event-title">${escapeHtml(ev.title)}</div>
-              <div class="event-meta">${formatDateHuman(ev.date)} · ${escapeHtml(ev.source)}</div>
-            </div>
-            <div class="chips">
-              <span class="chip status-${ev.status}">${escapeHtml(statusLabel(ev.status))}</span>
-            </div>
-          </div>
-
-          <div class="event-desc">${escapeHtml(ev.description)}</div>
-
-          <div class="chips">
-            ${ev.tags.map(tag => `<span class="chip">${escapeHtml(tag)}</span>`).join('')}
-          </div>
-
-          <div class="row">
-            <a class="btn" href="${escapeAttr(ev.url)}" target="_blank" rel="noopener noreferrer">Открыть источник</a>
-            <span class="mini">ID: ${escapeHtml(ev.id)}</span>
-          </div>
-        </article>
-      `;
-    }
-
-    // =========================
-    // Фильтрация
-    // =========================
-    function getFilteredEvents(){
-      let result = [...state.events].sort((a,b) => b.date.localeCompare(a.date));
-
-      if(state.period !== 'all'){
-        const days = Number(state.period);
-        const minDate = addDays(APP_TODAY, -days);
-        result = result.filter(e => new Date(e.date) >= minDate && new Date(e.date) <= APP_TODAY);
-      }
-
-      if(state.status !== 'all'){
-        result = result.filter(e => e.status === state.status);
-      }
-
-      if(state.search){
-        result = result.filter(e => {
-          const hay = [
-            e.title,
-            e.description,
-            e.source,
-            ...(e.tags || [])
-          ].join(' ').toLowerCase();
-
-          return hay.includes(state.search);
-        });
-      }
-
-      return result;
-    }
-
-    function buildCountMap(events){
-      const map = {};
-      for(const e of events){
-        map[e.date] = (map[e.date] || 0) + 1;
-      }
-      return map;
-    }
-
-    function buildEventsByDate(events){
-      const map = {};
-      for(const e of events){
-        if(!map[e.date]) map[e.date] = [];
-        map[e.date].push(e);
-      }
-      for(const k in map){
-        map[k].sort((a,b) => a.title.localeCompare(b.title, 'ru'));
-      }
-      return map;
-    }
-
-    // =========================
-    // Модалка
-    // =========================
-    function openDayModal(dateStr){
-      const items = getFilteredEvents().filter(e => e.date === dateStr);
-      $('#modalTitle').textContent = 'События дня';
-      $('#modalSub').textContent = formatDateHuman(dateStr);
-
-      if(!items.length){
-        $('#modalBody').innerHTML = `<div class="empty">На эту дату по выбранным фильтрам ничего нет.</div>`;
-      } else {
-        $('#modalBody').innerHTML = items.map(eventCard).join('');
-      }
-
-      $('#modal').classList.add('open');
-    }
-
-    function closeModal(){
-      $('#modal').classList.remove('open');
-    }
-
-    // =========================
-    // Ежедневная синхронизация
-    // =========================
     async function tryDailySync(){
       const last = localStorage.getItem(STORAGE_SYNC_KEY);
       const todayKey = formatDate(APP_TODAY);
@@ -1267,61 +1410,52 @@
         updateLastSyncUI();
         return;
       }
-
       try{
-        await syncNews({ silent: true });
+        await syncNews(true);
       }catch(e){
-        console.warn('Авто-синхронизация не удалась:', e);
+        console.warn('Автообновление не удалось', e);
       }
     }
 
-    async function syncNews({ silent = false } = {}){
-      const fetchedItems = [];
+    async function syncNews(silent = false){
+      const fetched = [];
 
       for(const q of SEARCH_QUERIES){
         for(const src of RSS_SOURCES){
           try{
-            const xmlText = await fetch(src.makeUrl(q)).then(r => {
+            const text = await fetch(src.makeUrl(q)).then(r => {
               if(!r.ok) throw new Error('HTTP ' + r.status);
               return r.text();
             });
-
-            const parsed = parseRSS(xmlText);
-            fetchedItems.push(...parsed.map(item => ({
-              ...item,
-              query: q
-            })));
+            fetched.push(...parseRSS(text));
             break;
           }catch(e){
-            console.warn(`Не удалось получить RSS для запроса "${q}"`, e);
+            console.warn('RSS failed for', q, e);
           }
         }
       }
 
-      const normalized = normalizeNewsItems(fetchedItems);
-      const merged = mergeEvents(state.events, normalized);
-
-      state.events = normalizeEvents(merged);
+      const normalized = normalizeNewsItems(fetched);
+      state.events = normalizeEvents(mergeEvents(state.events, normalized));
       saveEvents();
-      localStorage.setItem(STORAGE_SYNC_KEY, formatDate(APP_TODAY));
 
-      if(!silent){
-        alert(`Готово. Добавлено/обновлено: ${normalized.length} найденных элементов (после дедупликации база пересчитана).`);
+      localStorage.setItem(STORAGE_SYNC_KEY, formatDate(APP_TODAY));
+      updateLastSyncUI();
+
+      if(!silent && normalized.length === 0){
+        console.log('Новых элементов не найдено');
       }
 
-      render();
+      renderAll();
     }
 
     function parseRSS(xmlText){
-      const parser = new DOMParser();
-      const xml = parser.parseFromString(xmlText, 'text/xml');
-      const items = Array.from(xml.querySelectorAll('item'));
-
-      return items.map(item => ({
-        title: textContent(item, 'title'),
-        link: textContent(item, 'link'),
-        pubDate: textContent(item, 'pubDate'),
-        description: stripHtml(textContent(item, 'description'))
+      const xml = new DOMParser().parseFromString(xmlText, 'text/xml');
+      return Array.from(xml.querySelectorAll('item')).map(item => ({
+        title: safeText(item, 'title'),
+        link: safeText(item, 'link'),
+        pubDate: safeText(item, 'pubDate'),
+        description: stripHtml(safeText(item, 'description'))
       }));
     }
 
@@ -1331,84 +1465,62 @@
 
       for(const item of items){
         if(!item.title) continue;
+        const dt = new Date(item.pubDate);
+        if(isNaN(dt)) continue;
 
-        const dt = parseNewsDate(item.pubDate);
-        if(!dt) continue;
-
-        // только за последние 12 месяцев от 17.03.2026
         const minDate = addDays(APP_TODAY, -365);
         if(dt < minDate || dt > APP_TODAY) continue;
 
-        const fullText = `${item.title} ${item.description}`.toLowerCase();
+        const full = `${item.title} ${item.description}`.toLowerCase();
+        if(!looksRelevant(full)) continue;
 
-        if(!looksRelevant(fullText)) continue;
-
-        const date = formatDate(dt);
-        const status = inferStatus(fullText);
-        const tags = inferTags(fullText);
-        const source = inferSource(item.link);
-
-        const normalized = {
-          id: hashId(date + item.title + item.link),
-          date,
-          status,
+        const ev = {
+          id: hashId(item.title + item.link + formatDate(dt)),
+          date: formatDate(dt),
+          status: inferStatus(full),
           title: item.title.trim(),
           description: cleanDescription(item.description),
-          tags,
-          source,
+          tags: inferTags(full),
+          source: inferSource(item.link),
           url: item.link
         };
 
-        const dedupeKey = `${date}|${normalized.title.toLowerCase()}`;
-        if(seen.has(dedupeKey)) continue;
-        seen.add(dedupeKey);
-        result.push(normalized);
+        const key = ev.date + '|' + normalizeString(ev.title);
+        if(seen.has(key)) continue;
+        seen.add(key);
+        result.push(ev);
       }
 
       return result;
     }
 
     function looksRelevant(text){
-      const include = [
-        'запрет', 'запретили', 'огранич', 'блокиров', 'законопроект',
-        'внесли', 'приняли закон', 'подписал закон', 'вступил в силу',
-        'штраф', 'роскомнадзор', 'запрещенн', 'нежелательн', 'экстремист'
-      ];
-      const topic = [
-        'россия', 'госдума', 'правительство', 'рф', 'роскомнадзор',
-        'табак', 'вейп', 'vpn', 'энергетик', 'реклама', 'кино',
-        'интернет', 'обучение', 'блокировка', 'экстремист'
-      ];
-
-      return include.some(k => text.includes(k)) && topic.some(k => text.includes(k));
+      const core = ['запрет','запретили','огранич','блокиров','законопроект','внесли','штраф','вступил в силу','приняли закон','подписал закон'];
+      const ctx = ['россия','госдума','правительство','рф','роскомнадзор','вейп','vpn','табак','энергетик','реклама','экстремист','мессенджер','сайт'];
+      return core.some(k => text.includes(k)) && ctx.some(k => text.includes(k));
     }
 
     function inferStatus(text){
-      if(/вступ(ил|ила|или) в силу|заработал|начала действовать/.test(text)) return 'active';
-      if(/подписал закон|официально опубликован|одобрил закон|приняла закон|принят закон|госдума приняла/.test(text)) return 'passed';
-      if(/блокир|ограничил|ограничили|доступ ограничен|внесли в реестр/.test(text)) return 'restricted';
+      if(/вступ(ил|ила|или) в силу|начала действовать|заработал/.test(text)) return 'active';
+      if(/блокир|ограничил|ограничили|ограничен доступ|внесли в реестр/.test(text)) return 'restricted';
+      if(/приняли закон|подписал закон|официально опубликован|одобрен советом федерации|принят закон/.test(text)) return 'passed';
       return 'proposed';
     }
 
     function inferTags(text){
-      const dictionary = [
-        ['VPN', ['vpn']],
-        ['экстремизм', ['экстремист']],
-        ['реклама', ['реклам']],
-        ['вейпы', ['вейп', 'электронн', 'никотин']],
-        ['табак', ['табак', 'сигарет', 'кальян']],
-        ['блокировка', ['блокиров', 'реестр запрещенной']],
-        ['энергетики', ['энергетик', 'тонизирующ']],
-        ['обучение', ['обучен', 'дистанцион', 'онлайн-обуч']],
-        ['кино', ['фильм', 'прокатн', 'кинематограф']],
-        ['интернет', ['интернет', 'сайт', 'соцсет', 'платформ']]
+      const defs = [
+        ['VPN',['vpn']],
+        ['вейпы',['вейп','электронн сигар','никотин']],
+        ['табак',['табак','сигарет','кальян']],
+        ['реклама',['реклам']],
+        ['энергетики',['энергетик','тонизирующ']],
+        ['экстремизм',['экстремист']],
+        ['интернет',['сайт','интернет','роскомнадзор','платформ','соцсет']],
+        ['мессенджеры',['мессенджер']]
       ];
-
       const tags = [];
-      for(const [tag, keys] of dictionary){
-        if(keys.some(k => text.includes(k))){
-          tags.push(tag);
-        }
+      for(const [tag, keys] of defs){
+        if(keys.some(k => text.includes(k))) tags.push(tag);
       }
       return tags.slice(0,5);
     }
@@ -1418,74 +1530,73 @@
         const host = new URL(link).hostname.replace('www.','');
         if(host.includes('duma.gov.ru')) return 'Госдума';
         if(host.includes('publication.pravo.gov.ru')) return 'Официальное опубликование';
+        if(host.includes('government.ru')) return 'Правительство РФ';
         if(host.includes('interfax.ru')) return 'Интерфакс';
         if(host.includes('rbc.ru')) return 'РБК';
-        if(host.includes('tass.ru')) return 'ТАСС';
         return host;
       }catch{
         return 'Источник';
       }
     }
 
-    function mergeEvents(existing, incoming){
-      const map = new Map(existing.map(e => [e.id, e]));
+    function mergeEvents(base, incoming){
+      const map = new Map(base.map(x => [x.id, x]));
       for(const item of incoming){
         if(map.has(item.id)) continue;
-        // мягкая дедупликация по title+date
-        const dupe = Array.from(map.values()).find(e =>
-          e.date === item.date &&
-          normalizeString(e.title) === normalizeString(item.title)
+        const dupe = Array.from(map.values()).find(x =>
+          x.date === item.date && normalizeString(x.title) === normalizeString(item.title)
         );
-        if(!dupe){
-          map.set(item.id, item);
-        }
+        if(!dupe) map.set(item.id, item);
       }
       return Array.from(map.values());
     }
 
-    function updateLastSyncUI(){
-      const last = localStorage.getItem(STORAGE_SYNC_KEY);
-      $('#lastSync').textContent = last ? shortDate(last) : '—';
-    }
-
-    // =========================
-    // Импорт / экспорт
-    // =========================
     function exportJSON(){
-      const blob = new Blob([JSON.stringify(state.events, null, 2)], { type: 'application/json' });
+      const blob = new Blob([JSON.stringify(state.events, null, 2)], {type:'application/json'});
       const a = document.createElement('a');
       a.href = URL.createObjectURL(blob);
-      a.download = 'rf-restrictions-data.json';
+      a.download = 'radar-rf-data.json';
       a.click();
       URL.revokeObjectURL(a.href);
     }
 
     function importJSON(e){
-      const file = e.target.files?.[0];
+      const file = e.target.files && e.target.files[0];
       if(!file) return;
 
       const reader = new FileReader();
       reader.onload = () => {
         try{
           const data = JSON.parse(reader.result);
-          if(!Array.isArray(data)) throw new Error('Ожидался массив');
+          if(!Array.isArray(data)) throw new Error('ожидался массив');
           state.events = normalizeEvents(data);
           saveEvents();
-          render();
+          renderAll();
           alert('Импорт выполнен.');
         }catch(err){
-          alert('Не удалось импортировать JSON: ' + err.message);
-        } finally {
+          alert('Ошибка импорта: ' + err.message);
+        }finally{
           e.target.value = '';
         }
       };
       reader.readAsText(file, 'utf-8');
     }
 
-    // =========================
-    // Утилиты
-    // =========================
-    function textContent(node, tag){
+    function buildEventsByDate(events){
+      const map = {};
+      for(const e of events){
+        if(!map[e.date]) map[e.date] = [];
+        map[e.date].push(e);
+      }
+      return map;
+    }
+
+    function updateLastSyncUI(){
+      const last = localStorage.getItem(STORAGE_SYNC_KEY);
+      $('#lastSync').textContent = last ? formatShort(last) : '—';
+    }
+
+    function safeText(node, tag){
       const el = node.querySelector(tag);
       return el ? el.textContent.trim() : '';
     }
@@ -1497,75 +1608,57 @@
     }
 
     function cleanDescription(s){
-      return (s || '')
+      return String(s || '')
         .replace(/\s+/g,' ')
         .replace(/Читать далее.*$/i,'')
         .trim()
         .slice(0, 280);
     }
 
-    function parseNewsDate(s){
-      const d = new Date(s);
-      return isNaN(d) ? null : d;
-    }
-
     function formatDate(d){
-      const date = d instanceof Date ? d : new Date(d);
-      const y = date.getFullYear();
-      const m = String(date.getMonth()+1).padStart(2,'0');
-      const day = String(date.getDate()).padStart(2,'0');
+      const x = d instanceof Date ? d : new Date(d + 'T12:00:00');
+      const y = x.getFullYear();
+      const m = String(x.getMonth()+1).padStart(2,'0');
+      const day = String(x.getDate()).padStart(2,'0');
       return `${y}-${m}-${day}`;
     }
 
-    function formatDateHuman(dateStr){
-      const d = new Date(dateStr + 'T12:00:00');
-      return d.toLocaleDateString('ru-RU', { day:'numeric', month:'long', year:'numeric' });
+    function formatHuman(d){
+      const x = d instanceof Date ? d : new Date(d + 'T12:00:00');
+      return x.toLocaleDateString('ru-RU', { day:'numeric', month:'long', year:'numeric' });
     }
 
-    function shortDate(dateStr){
-      const d = new Date(dateStr + 'T12:00:00');
-      return d.toLocaleDateString('ru-RU', { day:'2-digit', month:'2-digit' });
+    function formatShort(d){
+      const x = d instanceof Date ? d : new Date(d + 'T12:00:00');
+      return x.toLocaleDateString('ru-RU', { day:'2-digit', month:'2-digit', year:'2-digit' });
     }
 
     function monthName(m){
-      return [
-        'Январь','Февраль','Март','Апрель','Май','Июнь',
-        'Июль','Август','Сентябрь','Октябрь','Ноябрь','Декабрь'
-      ][m];
+      return ['Январь','Февраль','Март','Апрель','Май','Июнь','Июль','Август','Сентябрь','Октябрь','Ноябрь','Декабрь'][m];
     }
 
-    function addDays(date, days){
+    function addDays(date, n){
       const d = new Date(date);
-      d.setDate(d.getDate() + days);
+      d.setDate(d.getDate() + n);
       return d;
     }
 
-    function statusLabel(status){
-      switch(status){
-        case 'proposed': return 'Предложили';
-        case 'passed': return 'Приняли / подписали';
-        case 'active': return 'Вступило в силу';
-        case 'restricted': return 'Ограничили / блокируют';
-        default: return status;
-      }
-    }
-
     function normalizeString(s){
-      return (s || '')
+      return String(s || '')
         .toLowerCase()
-        .replace(/[«»"“”'`]/g,'')
+        .replace(/[«»"'`]/g,'')
         .replace(/\s+/g,' ')
         .trim();
     }
 
-    function cryptoRandomId(){
+    function randomId(){
       return 'id-' + Math.random().toString(36).slice(2, 10);
     }
 
     function hashId(str){
-      let h = 0, i = 0, len = str.length;
-      while(i < len){
-        h = ((h << 5) - h + str.charCodeAt(i++)) | 0;
+      let h = 0;
+      for(let i=0;i<str.length;i++){
+        h = ((h << 5) - h + str.charCodeAt(i)) | 0;
       }
       return 'h' + Math.abs(h);
     }
